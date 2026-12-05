@@ -1,5 +1,8 @@
 # 提肛（tigang）
 
+> GitHub 仓库：<https://github.com/connorjam/tigang>  
+> 最新发布：<https://github.com/connorjam/tigang/releases/latest>
+
 一个给《魔兽世界：无限》（WoW Forever，Interface 16001）使用的小插件：每隔一段时间，在聊天频道里提醒你不要忘记提肛。
 
 默认行为：
