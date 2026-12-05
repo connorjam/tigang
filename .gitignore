@@ -1,0 +1,9 @@
+# 本地工具与构建产物
+.tools/
+dev/
+dist/
+*.zip
+
+# 系统文件
+.DS_Store
+Thumbs.db
