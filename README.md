@@ -3,7 +3,7 @@
 > GitHub 仓库：<https://github.com/connorjam/tigang>  
 > 最新发布：<https://github.com/connorjam/tigang/releases/latest>
 
-一个给《魔兽世界：无限》（WoW Forever，Interface 16001）使用的小插件：每隔一段时间，在聊天频道里提醒你不要忘记提肛。
+一个给《魔兽世界》正式服（`_retail_`）和《魔兽世界：无限》（WoW Forever，`_forever_`）使用的小插件：每隔一段时间，在聊天频道里提醒你不要忘记提肛。同一个压缩包同时支持两个客户端。
 
 默认行为：
 
@@ -16,11 +16,21 @@
 ## 安装
 
 1. 关闭游戏。
-2. 将压缩包里的 `tigang` 文件夹解压到：
+2. 按你玩的客户端，把压缩包里的 `tigang` 文件夹解压到：
 
-   ```text
-   World of Warcraft\_forever_\Interface\AddOns\tigang
-   ```
+   - **正式服（`_retail_`）**
+
+     ```text
+     World of Warcraft\_retail_\Interface\AddOns\tigang
+     ```
+
+   - **魔兽世界：无限（`_forever_`）**
+
+     ```text
+     World of Warcraft\_forever_\Interface\AddOns\tigang
+     ```
+
+   不用复制两份；同一个包里的清单同时声明了正式服和无限服的 Interface 与 GameType。
 
    放好后文件结构应为：
 
@@ -36,7 +46,7 @@
 
 3. 启动游戏，在角色选择界面的“插件”列表里启用“提肛”，或者进入游戏后输入 `/tigang`。
 
-> 如果使用的是早期测试客户端，插件目录可能是 `_classic_beta_`；以当前客户端实际生成的 `Interface\AddOns` 目录为准。
+> 如果使用的是早期无限测试客户端，插件目录可能是 `_classic_beta_`；以当前客户端实际生成的 `Interface\AddOns` 目录为准。
 
 ## 使用
 
@@ -107,9 +117,9 @@
 
 默认文案会随间隔自动调整；一旦你手动改过文案，就不再自动覆盖。若想重新使用自动文案，执行 `/tigang defaults`。
 
-## 重要说明：魔兽无限的聊天限制
+## 重要说明：现代客户端的聊天限制
 
-《魔兽世界：无限》使用现代客户端接口，并继承了 Midnight 的聊天限制：
+正式服 Midnight 与《魔兽世界：无限》都使用现代客户端接口并带有聊天限制：
 
 - 小队频道需要先组队；单人时会跳过本次提醒，并在第一次遇到时给出提示。
 - 在副本、首领战、大秘境、PvP 等聊天锁定期间，插件不能代替玩家发送聊天消息。插件会把到点的提醒排队，等限制解除后自动补发。
@@ -119,16 +129,17 @@
 
 ## 兼容性
 
-- 目标客户端：WoW Forever / 魔兽世界：无限，Interface **16001**（1.60.x）
+- **WoW 正式服**（`_retail_`）：Midnight **12.1.7**，Interface **120107**
+- **WoW Forever / 魔兽世界：无限**（`_forever_`）：**1.60.1**，Interface **16001**
 - 不适用于经典旧世、TBC、WLK 等旧版客户端；那些客户端需要不同的 Interface 编号和 API。
 - 插件不依赖 Ace3、LibStub 等第三方库，只使用客户端原生 Frame API。
 
-> 如果你使用的是 3.3.5a 私服或其他“无限”私服，请先确认客户端 Interface 编号；本插件是按 16001 的现代接口写的，不能保证在旧客户端加载。
+> 如果客户端更新后插件显示“过期”，用 `/run print(select(4, GetBuildInfo()))` 查出新的 Interface 编号，补进 `tigang.toc` 的 `## Interface` 一行即可（可以保留多个编号）。如果补丁还改动了 API，仍需重新验证。其他私服或旧客户端不在当前兼容范围内。
 
 ## 开发与测试
 
-- 两个 Lua 文件已通过 Lua 语法解析检查。
-- 使用 WoW API mock 做了逻辑测试：默认计时、频道切换、暂停/恢复、聊天锁定排队、自定义频道/密语、设置面板控件交互。
+- 两个 Lua 文件已通过 Lua 5.1 语法解析检查。
+- 使用 WoW API mock 做了逻辑测试：默认计时、频道切换、暂停/恢复、聊天锁定排队、自定义频道/密语、设置面板控件交互，以及正式服/无限两种客户端提示。
 - 尚未在真实游戏客户端中实机点击验证；首次进入游戏后建议先用 `/tigang now` 测试一次。
 
 ## 免责声明

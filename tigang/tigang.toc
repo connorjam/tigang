@@ -1,12 +1,12 @@
-## Interface: 16001
-## AllowLoadGameType: camelot
+## Interface: 120107, 16001
+## AllowLoadGameType: standard, camelot
 ## DefaultState: enabled
 ## Title: 提肛
 ## Title-zhCN: 提肛
 ## Notes: 每隔一段时间提醒你提肛。默认每 30 分钟在小队频道发送一次。
 ## Notes-zhCN: 每隔一段时间提醒你提肛。默认每 30 分钟在小队频道发送一次。
 ## Author: tigang
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: TigangDB
 ## Category: Miscellaneous
 ## Category-zhCN: 杂项

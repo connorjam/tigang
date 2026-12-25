@@ -219,7 +219,7 @@ local function CreateOptionsFrame()
     title:SetPoint("TOPLEFT", 24, -18)
     title:SetTextColor(1.00, 0.82, 0.35)
 
-    local subtitle = CreateLabel(frame, "Tigang · 定时提肛提醒 · Interface 16001", "GameFontHighlightSmall")
+    local subtitle = CreateLabel(frame, "Tigang · 定时提肛提醒 · " .. ns.GetClientSummary(), "GameFontHighlightSmall")
     subtitle:SetPoint("TOPLEFT", 25, -43)
     subtitle:SetTextColor(0.65, 0.65, 0.65)
 

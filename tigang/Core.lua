@@ -1,14 +1,34 @@
 -- 提肛 / Tigang
--- 适用客户端：魔兽世界：无限（WoW Forever，Interface 16001）
+-- 适用客户端：WoW 正式服（_retail_）与魔兽世界：无限（WoW Forever）
 --
 -- 这个插件只做一件小事：按设定间隔，把一句提醒发到选定频道。
 -- 默认值：每 30 分钟，在小队频道发送“你已经半个小时没有提肛了”。
 
 local ADDON_NAME, ns = ...
 
-local ADDON_VERSION = "1.0.0"
+local ADDON_VERSION = "1.1.0"
 ns.addonName = ADDON_NAME
 ns.version = ADDON_VERSION
+
+local function GetClientInfo()
+    if type(GetBuildInfo) == "function" then
+        local _, _, _, interfaceVersion = GetBuildInfo()
+        if interfaceVersion then
+            local name = interfaceVersion < 90000 and "魔兽世界：无限" or "WoW 正式服"
+            return name, interfaceVersion
+        end
+    end
+    return "WoW", nil
+end
+
+local CLIENT_NAME, CLIENT_INTERFACE = GetClientInfo()
+
+function ns.GetClientSummary()
+    if CLIENT_INTERFACE then
+        return CLIENT_NAME .. " · Interface " .. tostring(CLIENT_INTERFACE)
+    end
+    return CLIENT_NAME
+end
 
 local MIN_INTERVAL = 6          -- 6 秒
 local MAX_INTERVAL = 24 * 3600  -- 24 小时
@@ -957,7 +977,7 @@ local function HandleSlash(input)
     end
 
     if command == "version" or command == "版本" then
-        Print("版本 " .. ADDON_VERSION .. "（Interface 16001 / 魔兽世界：无限）")
+        Print("版本 " .. ADDON_VERSION .. "（" .. ns.GetClientSummary() .. "）")
         return
     end
 
